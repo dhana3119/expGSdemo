@@ -259,9 +259,22 @@
     const APPSCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCrTEpgfDPLdX8AfZeFMgD6ZE16dim0yI2P1fiti24KUGPZ_pgsYA-HJ7Xb_xDbCjmKw/exec";
 
     const form = document.getElementById("expenseForm");
+    const dateInput = document.getElementById("date");
     const submitBtn = document.getElementById("submitBtn");
     const successMessage = document.getElementById("successMessage");
     const addAnotherBtn = document.getElementById("addAnotherBtn");
+
+    // Returns today's date in YYYY-MM-DD format (required by <input type="date">)
+    function getTodayString() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    // Pre-fill the date field with today's date on page load
+    dateInput.value = getTodayString();
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -274,6 +287,7 @@
 
     function resetForm() {
       form.reset();
+      dateInput.value = getTodayString(); // restore today's date after reset
       form.classList.remove("hidden");
       successMessage.classList.remove("show");
     }
@@ -282,7 +296,7 @@
       event.preventDefault();
 
       const params = new URLSearchParams({
-        date: document.getElementById("date").value,
+        date: dateInput.value,
         category: document.getElementById("category").value,
         amount: document.getElementById("amount").value
       });
